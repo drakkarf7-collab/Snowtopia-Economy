@@ -1,97 +1,102 @@
 ﻿SNOWTOPIA ECONOMY  (version 1.0)
 ================================
 
-Ce mod ajoute l'argent à Snowtopia : tout ce que tu construis se paie,
-et ta station gagne de l'argent grâce à ses skieurs.
+This mod brings money to Snowtopia: everything you build has a price,
+and your resort earns its living from its skiers.
 
-Il faut : Snowtopia sur Steam, sous Windows (testé avec la version 1.1.1).
-
-
-INSTALLER
----------
-1. Ferme Snowtopia.
-2. Extrais tout le .zip (clic droit > Extraire tout).
-3. Double-clique sur INSTALLER.bat. Il trouve le jeu tout seul.
-4. Lance le jeu depuis Steam. Ton solde s'affiche en haut à gauche.
-
-Windows peut afficher un avertissement, car le fichier vient d'Internet.
-Si tu fais confiance à la personne qui te l'a donné : "Informations
-complémentaires", puis "Exécuter quand même". Sinon, installe à la main.
+You need: Snowtopia on Steam, on Windows (tested with version 1.1.1).
+The mod's in-game text and the installer messages are in French for now.
 
 
-INSTALLER À LA MAIN
--------------------
-1. Dans Steam : clic droit sur Snowtopia > Gérer > Parcourir les fichiers locaux.
-2. Copie tout le contenu du dossier "fichiers" dans ce dossier,
-   à côté de Snowtopia.exe.
-   Si tu as déjà BepInEx, copie seulement
-   fichiers\BepInEx\plugins\SnowtopiaEconomy dans BepInEx\plugins.
+INSTALL
+-------
+1. Close Snowtopia.
+2. Extract the whole .zip (right-click > Extract All).
+3. Double-click INSTALLER.bat. It finds the game by itself.
+4. Start the game from Steam. Your balance appears in the top left corner.
+
+Windows may show a warning because the file comes from the Internet.
+If you trust where you got it: "More info", then "Run anyway".
+Otherwise, install by hand.
 
 
-COMMENT JOUER
--------------
-- Nouvelle partie : 25 000 €. Une ancienne partie reçoit 25 000 €,
-  plus 25 000 € par niveau de réputation.
-- Clique sur ton solde, ou appuie sur F7, pour ouvrir les Finances :
-  bilan, prix du forfait et prêts.
-- Les prix s'affichent dans les infobulles et près du curseur
-  (en rouge si c'est trop cher).
-
-Ce qui rapporte : les forfaits de ski, les services (boissons, repas,
-massages...) et une prime quand un skieur repart content.
-Ce qui coûte : constructions, décorations, recherches, modernisations,
-salaires et entretien.
-Démolir rend 50 % du prix, ou 100 % si le chantier n'est pas fini.
-
-Forfait trop cher = moins de skieurs. Le bouton "Prix juste" le règle
-selon la taille de ta station.
-Sous 0 €, plus de construction possible, mais la station continue de tourner.
+INSTALL BY HAND
+---------------
+1. In Steam: right-click Snowtopia > Manage > Browse local files.
+2. Copy everything inside the "fichiers" folder there,
+   next to Snowtopia.exe.
+   If you already have BepInEx, only copy
+   fichiers\BepInEx\plugins\SnowtopiaEconomy into BepInEx\plugins.
 
 
-CHANGER LA DIFFICULTÉ
----------------------
-Lance le jeu une fois, ferme-le, puis ouvre avec le Bloc-notes :
-BepInEx\config\snowtopia.economy.cfg
-Tu peux y changer l'argent de départ, les coûts, les revenus, les salaires
-et la touche des Finances.
-
-
-SAUVEGARDES
+HOW TO PLAY
 -----------
-L'argent est gardé dans des fichiers à part. Par prudence, fais quand même
-une copie de tes sauvegardes avant d'essayer. Elles sont ici :
+- New game: 25,000 euros. An existing save gets 25,000 euros,
+  plus 25,000 euros per reputation level.
+- Click your balance, or press F7, to open the Finances window:
+  daily report, ski pass price and loans.
+- Prices appear in the tooltips and next to the cursor
+  (in red when you can't afford it).
+
+What earns money: ski passes, services (drinks, meals, massages...)
+and a bonus when a skier leaves happy.
+What costs money: buildings, decorations, research, lift upgrades,
+wages and upkeep.
+Demolishing refunds 50% of the price, or 100% if construction isn't finished.
+
+If your ski pass is too expensive, fewer skiers come. The "Prix juste"
+(fair price) button sets it to match the size of your resort.
+Below 0 euros you can't build anymore, but the resort keeps running.
+
+
+CHANGE THE DIFFICULTY
+---------------------
+Start the game once, close it, then open this file with Notepad:
+BepInEx\config\snowtopia.economy.cfg
+
+ArgentDeDepart          starting money
+MultiplicateurCouts     cost multiplier (0.5 = easy, 1.5 = hard)
+MultiplicateurRevenus   income multiplier (1.5 = easy, 0.7 = hard)
+SalaireHoraire          hourly wage per worker
+ToucheFinances          key that opens the Finances window
+
+
+SAVES
+-----
+Money is stored in separate files. To be safe, back up your saves before
+trying the mod. They are here:
 %USERPROFILE%\AppData\LocalLow\Tea For Two\Snowtopia\Saved
 
 
-DÉSINSTALLER
-------------
-Dans le dossier du jeu, supprime BepInEx\plugins\SnowtopiaEconomy.
-Si tu n'as pas d'autre mod, supprime aussi le dossier BepInEx et les fichiers
-winhttp.dll, doorstop_config.ini, .doorstop_version et changelog.txt.
+UNINSTALL
+---------
+In the game folder, delete BepInEx\plugins\SnowtopiaEconomy.
+If you have no other mod, also delete the BepInEx folder and the files
+winhttp.dll, doorstop_config.ini, .doorstop_version and changelog.txt.
 
 
-ÇA NE MARCHE PAS ?
-------------------
-- Pas de solde affiché : vérifie que winhttp.dll est bien à côté de
-  Snowtopia.exe et que BepInEx\plugins\SnowtopiaEconomy existe.
-- "Windows refuse l'écriture" : clic droit sur INSTALLER.bat >
-  Exécuter en tant qu'administrateur.
-- Le jeu a eu une mise à jour : le mod peut demander une nouvelle version.
-- Pour demander de l'aide, envoie le fichier BepInEx\LogOutput.log.
+SOMETHING IS WRONG?
+-------------------
+- No balance on screen: check that winhttp.dll is next to Snowtopia.exe
+  and that BepInEx\plugins\SnowtopiaEconomy exists.
+- Windows refuses to write in the game folder: right-click INSTALLER.bat >
+  Run as administrator.
+- The game was updated: the mod may need a new version.
+- To ask for help, send the file BepInEx\LogOutput.log.
 
 
-CONTENU DU DOSSIER
-------------------
-INSTALLER.bat            à double-cliquer
-fichiers                 le mod et le chargeur BepInEx, copiés dans le jeu
-fichiers_installateur    le script utilisé par INSTALLER.bat
-code_source              le code du mod, pour les curieux
-apercu.jpg               la fenêtre Finances
+WHAT'S IN THE FOLDER
+--------------------
+INSTALLER.bat            double-click this
+fichiers                 the mod and the BepInEx loader, copied into the game
+fichiers_installateur    the script used by INSTALLER.bat
+code_source              the mod's code, for the curious
+LISEZMOI.txt             this file in French
 
 
-CRÉDITS
+CREDITS
 -------
-Mod non officiel, sans lien avec Tea For Two, le studio de Snowtopia.
-Images créées avec Gemini, code écrit avec Claude.
-Chargeur de mods : BepInEx 5.4.23.6, logiciel libre (LGPL 2.1), non modifié :
+Unofficial mod, not affiliated with Tea For Two, the studio behind Snowtopia.
+Images made with Gemini, code written with Claude.
+Mod loader: BepInEx 5.4.23.6, free software (LGPL 2.1), unmodified:
 https://github.com/BepInEx/BepInEx

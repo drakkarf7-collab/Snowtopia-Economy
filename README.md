@@ -1,52 +1,56 @@
+![Snowtopia Economy](banner.jpg)
+
 # Snowtopia Economy
 
-Un mod qui ajoute l'argent à **Snowtopia** : tout ce que tu construis se paie, et ta station gagne de l'argent grâce à ses skieurs.
+A mod that brings money to **Snowtopia**: everything you build has a price, and your resort earns its living from its skiers.
 
-![La fenêtre Finances du mod](apercu.jpg)
+> **Language:** the mod's in-game text and the installer messages are currently in French.
 
-## Installer
+## Install
 
-Il faut Snowtopia sur Steam, sous Windows (testé avec la version 1.1.1 du jeu).
+You need Snowtopia on Steam, on Windows (tested with game version 1.1.1).
 
-1. En haut de cette page, clique sur le bouton vert **Code**, puis sur **Download ZIP**.
-2. Ferme le jeu et extrais tout ce que tu as téléchargé.
-3. Double-clique sur `INSTALLER.bat`. Il trouve le jeu tout seul.
-4. Lance Snowtopia depuis Steam : ton solde s'affiche en haut à gauche.
+1. At the top of this page, click the green **Code** button, then **Download ZIP**.
+2. Close the game and extract everything you downloaded.
+3. Double-click `INSTALLER.bat`. It finds the game by itself.
+4. Start Snowtopia from Steam: your balance appears in the top left corner.
 
-Windows peut afficher un avertissement, car le fichier vient d'Internet. Tu peux aussi installer à la main : copie le contenu du dossier `fichiers` à côté de `Snowtopia.exe`.
+Windows may show a warning because the file comes from the Internet. You can also install by hand: copy the contents of the `fichiers` folder next to `Snowtopia.exe`.
 
-L'aide complète (installation à la main, sauvegardes, dépannage) est dans [README.txt](README.txt).
+Full help (manual install, saves, troubleshooting): [README.txt](README.txt) · [en français](LISEZMOI.txt)
 
-## Comment ça marche
+## How it works
 
-| Ce qui rapporte | Ce qui coûte |
+![The mod's Finances window](apercu.jpg)
+
+| What earns money | What costs money |
 |---|---|
-| Forfaits de ski, au prix que tu choisis | Remontées, pistes, bâtiments, décorations |
-| Services : boissons, repas, massages... | Recherches et modernisations |
-| Prime quand un skieur repart content | Salaires et entretien, à chaque heure |
+| Ski passes, at the price you choose | Lifts, slopes, buildings, decorations |
+| Services: drinks, meals, massages... | Research and lift upgrades |
+| A bonus when a skier leaves happy | Wages and upkeep, every hour |
 
-- Tu démarres avec 25 000 €. Les anciennes parties reçoivent un budget selon leur réputation.
-- Clique sur ton solde ou appuie sur **F7** pour ouvrir les Finances : bilan, forfait et prêts.
-- Démolir rend 50 % du prix, ou 100 % si le chantier n'est pas fini.
-- Un forfait trop cher fait venir moins de skieurs.
+- You start with €25,000. Existing saves get a budget based on their reputation.
+- Click your balance or press **F7** to open the Finances window: daily report, ski pass price and loans.
+- Demolishing refunds 50% of the price, or 100% if construction isn't finished.
+- If your ski pass is too expensive, fewer skiers will come.
 
-La difficulté se règle dans `BepInEx\config\snowtopia.economy.cfg`, créé au premier lancement.
+You can adjust the difficulty in `BepInEx\config\snowtopia.economy.cfg`, created the first time you start the game.
 
-## Désinstaller
+## Uninstall
 
-Supprime `BepInEx\plugins\SnowtopiaEconomy` dans le dossier du jeu. Aucun fichier d'origine du jeu n'est modifié.
+Delete `BepInEx\plugins\SnowtopiaEconomy` in the game folder. No original game file is modified.
 
-## Pour les développeurs
+## For developers
 
-Le code est dans [`code_source`](code_source). Avec le SDK .NET, et le jeu équipé de BepInEx :
+The code is in [`code_source`](code_source). With the .NET SDK, and BepInEx installed in the game:
 
 ```
-dotnet build code_source -c Release -p:GameDir="C:\chemin\vers\Snowtopia"
+dotnet build code_source -c Release -p:GameDir="C:\path\to\Snowtopia"
 ```
 
-Les règles et l'équilibrage sont décrits dans le [cahier des charges](CAHIER_DES_CHARGES.md).
+The rules and balancing are described in the [design document](CAHIER_DES_CHARGES.md) (in French).
 
-## Crédits
+## Credits
 
-Mod non officiel, sans lien avec Tea For Two, le studio de Snowtopia. Images créées avec Gemini, code écrit avec Claude.
-Le dossier `fichiers` contient [BepInEx](https://github.com/BepInEx/BepInEx) 5.4.23.6, non modifié, sous licence LGPL 2.1.
+Unofficial mod, not affiliated with Tea For Two, the studio behind Snowtopia. Images made with Gemini, code written with Claude.
+The `fichiers` folder includes [BepInEx](https://github.com/BepInEx/BepInEx) 5.4.23.6, unmodified, under the LGPL 2.1 license.
