@@ -8,8 +8,8 @@ Un mod qui ajoute l'argent à **Snowtopia** : tout ce que tu construis se paie, 
 
 Il faut Snowtopia sur Steam, sous Windows (testé avec la version 1.1.1 du jeu).
 
-1. Télécharge **Snowtopia_Economy_v1.0.zip** depuis la page [Releases](../../releases/latest).
-2. Ferme le jeu et extrais tout le zip.
+1. En haut de cette page, clique sur le bouton vert **Code**, puis sur **Download ZIP**.
+2. Ferme le jeu et extrais tout ce que tu as téléchargé.
 3. Double-clique sur `INSTALLER.bat`. Il trouve le jeu tout seul.
 4. Lance Snowtopia depuis Steam : ton solde s'affiche en haut à gauche.
 
