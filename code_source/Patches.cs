@@ -167,7 +167,7 @@ namespace SnowtopiaEconomy
     [HarmonyPatch]
     static class TooltipPatches
     {
-        public static string Price(string s) => "\n<color=#C77700><b>Prix : " + s + "</b></color>";
+        public static string Price(string s) => "\n<color=#C77700><b>" + Loc.T("Prix : ", "Price: ") + s + "</b></color>";
 
         [HarmonyPostfix, HarmonyPatch(typeof(LiftBuildingToolbarTooltipWidget), "Build")]
         static void Lift(LiftBuildingToolbarTooltipWidget __instance, TextMeshProUGUI ___m_Description) { if (__instance.Target != null) ___m_Description.text += Price(Prices.Describe(__instance.Target.BuidlingDescriptor)); }
@@ -178,7 +178,7 @@ namespace SnowtopiaEconomy
         {
             if (__instance.Target == null) return;
             var d = __instance.Target.BuidlingDescriptor;
-            ___m_Description.text += Price(Prices.Describe(d) + "  |  Vente : " + Fmt.Euro(Prices.Building(d).Sale * Plugin.IncomeMultiplier.Value) + " par skieur");
+            ___m_Description.text += Price(Prices.Describe(d) + Loc.T("  |  Vente : ", "  |  Sells for: ") + Fmt.Euro(Prices.Building(d).Sale * Plugin.IncomeMultiplier.Value) + Loc.T(" par skieur", " per skier"));
         }
         [HarmonyPostfix, HarmonyPatch(typeof(BuildingToolbarSlopeTooltipWidget), "Build")]
         static void Slope(BuildingToolbarSlopeTooltipWidget __instance, TextMeshProUGUI ___m_Description) { if (__instance.Target != null) ___m_Description.text += Price(Prices.Describe(__instance.Target.BuidlingDescriptor)); }

@@ -103,7 +103,7 @@ namespace SnowtopiaEconomy
         public static bool Check(double cost)
         {
             if (CanAfford(cost)) return true;
-            Ui.Toast("Fonds insuffisants : il manque " + Fmt.Euro(Math.Ceiling(cost - State.balance)));
+            Ui.Toast(Loc.T("Fonds insuffisants : il manque ", "Not enough money: you need another ") + Fmt.Euro(Math.Ceiling(cost - State.balance)));
             return false;
         }
 

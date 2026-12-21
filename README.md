@@ -4,7 +4,7 @@
 
 A mod that brings money to **Snowtopia**: everything you build has a price, and your resort earns its living from its skiers.
 
-> **Language:** the mod's in-game text and the installer messages are currently in French.
+> **Languages:** English and French. The mod follows the game's language, and the installer follows Windows.
 
 ## Install
 
@@ -21,7 +21,7 @@ Full help (manual install, saves, troubleshooting): [README.txt](README.txt) · 
 
 ## How it works
 
-![The mod's Finances window](apercu.jpg)
+![The mod's Finances window](preview.jpg)
 
 | What earns money | What costs money |
 |---|---|

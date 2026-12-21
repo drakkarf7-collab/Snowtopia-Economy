@@ -14,11 +14,11 @@ namespace SnowtopiaEconomy
         static readonly Color Ice = new Color32(0xE9, 0xF2, 0xFA, 0xFF), Light = new Color32(0xCC, 0xDF, 0xEF, 0xFF), Navy = new Color32(0x2F, 0x4B, 0x7C, 0xFF),
             Gold = new Color32(0xED, 0xB9, 0x3B, 0xFF), Green = new Color32(0x2E, 0x8B, 0x57, 0xFF), Red = new Color32(0xC8, 0x3C, 0x3C, 0xFF);
 
-        static readonly (Kind kind, string label, string icon)[] Rows =
+        static readonly (Kind kind, string fr, string en, string icon)[] Rows =
         {
-            (Kind.Ticket, "Forfaits vendus", "forfait"), (Kind.Service, "Ventes des services", "chocolat"), (Kind.Bonus, "Primes de satisfaction", "piece"),
-            (Kind.Wages, "Salaires", "salaires"), (Kind.Upkeep, "Entretien", "telesiege"), (Kind.Loan, "Remboursement du prêt", "banque"),
-            (Kind.Build, "Constructions", "salaires"), (Kind.Research, "Recherche", "banque"), (Kind.Refund, "Démolitions", "piece"),
+            (Kind.Ticket, "Forfaits vendus", "Ski passes sold", "forfait"), (Kind.Service, "Ventes des services", "Service sales", "chocolat"), (Kind.Bonus, "Primes de satisfaction", "Satisfaction bonuses", "piece"),
+            (Kind.Wages, "Salaires", "Wages", "salaires"), (Kind.Upkeep, "Entretien", "Upkeep", "telesiege"), (Kind.Loan, "Remboursement du prêt", "Loan repayment", "banque"),
+            (Kind.Build, "Constructions", "Construction", "salaires"), (Kind.Research, "Recherche", "Research", "banque"), (Kind.Refund, "Démolitions", "Demolition refunds", "piece"),
         };
 
         static Ui s_instance;
@@ -32,7 +32,7 @@ namespace SnowtopiaEconomy
         TMP_FontAsset m_font;
         Sprite m_round;
         float m_toastUntil, m_search;
-        bool m_dirty = true, m_wasBroke;
+        bool m_dirty = true, m_wasBroke, m_french;
 
         void Awake() { s_instance = this; Economy.Changed += () => m_dirty = true; }
 
@@ -61,6 +61,12 @@ namespace SnowtopiaEconomy
                 m_clock = FindObjectsByType<DateTimeWidget>(FindObjectsSortMode.None).FirstOrDefault();
                 if (m_clock == null) return;
             }
+            if (m_root != null && m_french != Loc.French)
+            {
+                // La langue du jeu a change : on refait l'interface, fenetre ouverte ou non.
+                bool open = m_panel.activeSelf;
+                Destroy(m_root); Create(); m_panel.SetActive(open);
+            }
             if (m_root == null) Create();
 
             bool visible = m_clock.isActiveAndEnabled;
@@ -69,7 +75,7 @@ namespace SnowtopiaEconomy
             if (m_toastBox.activeSelf && Time.unscaledTime > m_toastUntil) m_toastBox.SetActive(false);
 
             bool broke = Economy.State.balance < 0;
-            if (broke && !m_wasBroke) Toast("Caisse vide ! Plus de chantier possible avant de repasser au-dessus de 0 €");
+            if (broke && !m_wasBroke) Toast(Loc.T("Caisse vide ! Plus de chantier possible avant de repasser au-dessus de 0 €", "Out of money! You can't build again until you are back above €0"));
             m_wasBroke = broke;
 
             UpdateCost();
@@ -111,12 +117,12 @@ namespace SnowtopiaEconomy
             for (int i = 0; i < Rows.Length; i++) { Money(m_today[i], s.today.Get(Rows[i].kind)); Money(m_yesterday[i], s.yesterday.Get(Rows[i].kind)); }
             Money(m_total, s.today.Total); Money(m_totalY, s.yesterday.Total);
             m_visitors.text = s.today.visitors.ToString(); m_visitorsY.text = s.yesterday.visitors.ToString();
-            m_charges.text = "Charges actuelles : " + Fmt.Euro(Economy.HourlyWages + Economy.HourlyUpkeep + (s.loanRemaining > 0 ? s.loanPerHour : 0)) + " par heure";
-            m_ticket.text = s.ticket + " €";
+            m_charges.text = Loc.T("Charges actuelles : ", "Current running costs: ") + Fmt.Euro(Economy.HourlyWages + Economy.HourlyUpkeep + (s.loanRemaining > 0 ? s.loanPerHour : 0)) + Loc.T(" par heure", " per hour");
+            m_ticket.text = Fmt.Euro(s.ticket);
             int demand = Mathf.RoundToInt(Economy.CurrentDemand * 100);
-            m_demand.text = "Prix juste : <b>" + Fmt.Euro(Economy.FairPrice) + "</b>   Affluence : <b><color=#" + ColorUtility.ToHtmlStringRGB(demand < 90 ? Red : Green) + ">" + demand + " %</color></b>";
+            m_demand.text = Loc.T("Prix juste : <b>", "Fair price: <b>") + Fmt.Euro(Economy.FairPrice) + Loc.T("</b>   Affluence : <b><color=#", "</b>   Demand: <b><color=#") + ColorUtility.ToHtmlStringRGB(demand < 90 ? Red : Green) + ">" + demand + Loc.T(" %", "%") + "</color></b>";
             bool loan = s.loanRemaining > 0;
-            m_bank.text = loan ? "Reste à rembourser : <b>" + Fmt.Euro(s.loanRemaining) + "</b>" : "Emprunter (+10 %, remboursé sur 10 jours) :";
+            m_bank.text = loan ? Loc.T("Reste à rembourser : <b>", "Left to repay: <b>") + Fmt.Euro(s.loanRemaining) + "</b>" : Loc.T("Emprunter (+10 %, remboursé sur 10 jours) :", "Borrow (+10%, repaid over 10 days):");
             foreach (var b in m_loans) b.gameObject.SetActive(!loan);
         }
 
@@ -125,6 +131,7 @@ namespace SnowtopiaEconomy
         // ---------- creation ----------
         void Create()
         {
+            m_french = Loc.French;
             var clockText = AccessTools.FieldRefAccess<DateTimeWidget, TextMeshProUGUI>("m_text")(m_clock);
             m_font = clockText.font;
             EnsureEuro(m_font);
@@ -176,29 +183,29 @@ namespace SnowtopiaEconomy
             Btn(panel.transform, "X", W - 52, 16, 36, 36, TogglePanel);
 
             float y = 162;
-            Text(panel.transform, 290, y, 140, 26, 17, Navy, TextAlignmentOptions.Right, true).text = "Aujourd'hui";
-            Text(panel.transform, 440, y, 130, 26, 17, Navy, TextAlignmentOptions.Right, true).text = "Hier";
+            Text(panel.transform, 290, y, 140, 26, 17, Navy, TextAlignmentOptions.Right, true).text = Loc.T("Aujourd'hui", "Today");
+            Text(panel.transform, 440, y, 130, 26, 17, Navy, TextAlignmentOptions.Right, true).text = Loc.T("Hier", "Yesterday");
             y += 28;
             for (int i = 0; i < Rows.Length; i++, y += 32)
             {
                 if (i % 2 == 0) Box("Fond", panel.transform, 16, y, W - 32, 32, Light).raycastTarget = false;
                 Icon(panel.transform, Rows[i].icon, 22, y + 2, 28);
-                Line(panel.transform, y, Rows[i].label, out m_today[i], out m_yesterday[i], false);
+                Line(panel.transform, y, Loc.T(Rows[i].fr, Rows[i].en), out m_today[i], out m_yesterday[i], false);
             }
             y += 4;
             Line(panel.transform, y, "Total", out m_total, out m_totalY, true); y += 30;
-            Line(panel.transform, y, "Visiteurs arrivés", out m_visitors, out m_visitorsY, false); y += 30;
+            Line(panel.transform, y, Loc.T("Visiteurs arrivés", "Visitors arrived"), out m_visitors, out m_visitorsY, false); y += 30;
             m_charges = Text(panel.transform, 58, y, 500, 28, 17, Navy, TextAlignmentOptions.Left); y += 38;
 
             Box("Forfait", panel.transform, 16, y, W - 32, 104, Light).raycastTarget = false;
             Icon(panel.transform, "forfait", 26, y + 10, 50);
-            Text(panel.transform, 86, y + 12, 130, 40, 21, Navy, TextAlignmentOptions.Left, true).text = "Forfait";
+            Text(panel.transform, 86, y + 12, 130, 40, 21, Navy, TextAlignmentOptions.Left, true).text = Loc.T("Forfait", "Ski pass");
             Btn(panel.transform, "-5", 186, y + 12, 44, 40, () => Economy.SetTicket(Economy.State.ticket - 5));
             Btn(panel.transform, "-1", 234, y + 12, 44, 40, () => Economy.SetTicket(Economy.State.ticket - 1));
             m_ticket = Text(panel.transform, 280, y + 12, 80, 40, 25, Navy, TextAlignmentOptions.Center, true);
             Btn(panel.transform, "+1", 362, y + 12, 44, 40, () => Economy.SetTicket(Economy.State.ticket + 1));
             Btn(panel.transform, "+5", 410, y + 12, 44, 40, () => Economy.SetTicket(Economy.State.ticket + 5));
-            Btn(panel.transform, "Prix juste", 462, y + 12, 112, 40, () => Economy.SetTicket(Mathf.RoundToInt(Economy.FairPrice)));
+            Btn(panel.transform, Loc.T("Prix juste", "Fair price"), 462, y + 12, 112, 40, () => Economy.SetTicket(Mathf.RoundToInt(Economy.FairPrice)));
             m_demand = Text(panel.transform, 86, y + 62, 480, 30, 18, Navy, TextAlignmentOptions.Left);
             y += 112;
 

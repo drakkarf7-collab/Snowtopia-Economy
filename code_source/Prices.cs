@@ -129,10 +129,25 @@ namespace SnowtopiaEconomy
         }
     }
 
+    /// <summary>Le mod suit la langue du jeu : francais si le jeu est en francais, anglais sinon.</summary>
+    public static class Loc
+    {
+        public static bool French => (I2.Loc.LocalizationManager.CurrentLanguageCode ?? "").StartsWith("fr", System.StringComparison.OrdinalIgnoreCase);
+        public static string T(string fr, string en) => French ? fr : en;
+    }
+
     public static class Fmt
     {
-        static readonly System.Globalization.NumberFormatInfo N = new System.Globalization.NumberFormatInfo { NumberGroupSeparator = " ", NumberDecimalSeparator = ",", NegativeSign = "-" };
-        public static string Euro(double v) => System.Math.Round(v).ToString("N0", N) + " €";
+        static readonly System.Globalization.NumberFormatInfo Fr = new System.Globalization.NumberFormatInfo { NumberGroupSeparator = " ", NumberDecimalSeparator = ",", NegativeSign = "-" };
+        static readonly System.Globalization.NumberFormatInfo En = System.Globalization.NumberFormatInfo.InvariantInfo;
+
+        /// <summary>25 000 € en francais, €25,000 en anglais.</summary>
+        public static string Euro(double v)
+        {
+            v = System.Math.Round(v);
+            if (Loc.French) return v.ToString("N0", Fr) + " €";
+            return (v < 0 ? "-€" : "€") + System.Math.Abs(v).ToString("N0", En);
+        }
         public static string Signed(double v) => (System.Math.Round(v) > 0 ? "+" : "") + Euro(v);
     }
 }

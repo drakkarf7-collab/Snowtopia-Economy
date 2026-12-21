@@ -1,11 +1,11 @@
-﻿SNOWTOPIA ECONOMY  (version 1.0)
+﻿SNOWTOPIA ECONOMY  (version 1.1)
 ================================
 
 This mod brings money to Snowtopia: everything you build has a price,
 and your resort earns its living from its skiers.
 
 You need: Snowtopia on Steam, on Windows (tested with version 1.1.1).
-The mod's in-game text and the installer messages are in French for now.
+English and French: the mod follows the game's language.
 
 
 INSTALL
@@ -44,8 +44,8 @@ What costs money: buildings, decorations, research, lift upgrades,
 wages and upkeep.
 Demolishing refunds 50% of the price, or 100% if construction isn't finished.
 
-If your ski pass is too expensive, fewer skiers come. The "Prix juste"
-(fair price) button sets it to match the size of your resort.
+If your ski pass is too expensive, fewer skiers come. The "Fair price"
+button sets it to match the size of your resort.
 Below 0 euros you can't build anymore, but the resort keeps running.
 
 

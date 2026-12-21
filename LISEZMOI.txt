@@ -1,9 +1,10 @@
-﻿SNOWTOPIA ECONOMY  (version 1.0)
+﻿SNOWTOPIA ECONOMY  (version 1.1)
 ================================
 
 Ce mod ajoute l'argent à Snowtopia : tout ce que tu construis se paie,
 et ta station gagne de l'argent grâce à ses skieurs.
 
+Le mod suit la langue du jeu : français ou anglais.
 Il faut : Snowtopia sur Steam, sous Windows (testé avec la version 1.1.1).
 
 
@@ -86,7 +87,7 @@ INSTALLER.bat            à double-cliquer
 fichiers                 le mod et le chargeur BepInEx, copiés dans le jeu
 fichiers_installateur    le script utilisé par INSTALLER.bat
 code_source              le code du mod, pour les curieux
-apercu.jpg               la fenêtre Finances
+preview.jpg              la fenêtre Finances
 
 
 CRÉDITS
