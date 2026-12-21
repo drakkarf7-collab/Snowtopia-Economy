@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><AssemblyName>SnowtopiaEconomy</AssemblyName><RootNamespace>SnowtopiaEconomy</RootNamespace><TargetFramework>netstandard2.1</TargetFramework><LangVersion>latest</LangVersion>
+  <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences><NoStdLib>true</NoStdLib><NoWarn>CS1701;CS1702;MSB3277;MSB3243;MSB3245</NoWarn>
+  <DebugType>none</DebugType><Deterministic>true</Deterministic>
+  <!-- Dossier du jeu : a adapter, ou dotnet build -p:GameDir="..." -->
+  <GameDir Condition="'$(GameDir)'==''">$(MSBuildThisFileDirectory)..\..</GameDir></PropertyGroup>
+  <ItemGroup><Reference Include="$(GameDir)\Snowtopia_Data\Managed\*.dll" Private="false"/>
+  <Reference Include="$(GameDir)\BepInEx\core\BepInEx.dll" Private="false"/><Reference Include="$(GameDir)\BepInEx\core\0Harmony.dll" Private="false"/></ItemGroup>
+</Project>
